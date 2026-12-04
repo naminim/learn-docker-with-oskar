@@ -1,0 +1,46 @@
+Övning 1: 
+- Varför har `chattserver` ingen portmappning i `docker compose ps`, medan klienterna har `8081->80`?
+
+	chattserver är bara nåd internt.
+
+Övning 2: 
+- Vilken fil i projektet skickar meddelandet från webbläsaren?
+
+	index.html
+
+- Vilken fil bestämmer att nginx skickar `/ws` vidare till servern?
+
+	default.conf
+
+- Vilken fil skickar meddelandet till alla klienter?
+
+	server.js
+
+Övning 3:
+- Filen ligger både på din dator och i containern. Hur kom den dit? (Titta i `klient/Dockerfile`.)
+
+	Kopierar den ifrån containern.
+
+Övning 4:
+- I `default.conf` står `proxy_pass http://chattserver:3000;`. Där finns ingen IP-adress. Vem översätter namnet `chattserver` till en IP?
+
+	DNS
+
+Övning 5:
+- Vad skulle sidan behöva göra för att ansluta på nytt av sig själv? (Det bygger du i övning 17.)
+
+	Auto-Reconnect
+
+Övning 6:
+- Varför ändrades båda klienterna fast du bara ändrade en fil? Och varför syntes ingenting innan du körde `--build`?
+
+	Samma ursprung
+
+Övning 7:
+- Varför går båda versionerna att köra samtidigt?
+
+	
+
+- Vad händer om du hoppar över `--network chatt_default`? (Prova och läs `docker logs klient20`.)
+
+	
