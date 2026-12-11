@@ -2,12 +2,12 @@ Svar på frågorna i övning 03 (se README.md i den här mappen).
 
 Skriv ditt svar efter kolonet, på samma rad. Skriv bara svaret, t.ex.   Fråga 1: 11110000
 
-Fråga 1:
-Fråga 2:
-Fråga 3:
-Fråga 4:
-Fråga 5:
-Fråga 6:
+Fråga 1: 11000000
+Fråga 2: 172
+Fråga 3: 256
+Fråga 4: privat
+Fråga 5: publik
+Fråga 6: localhost
 Fråga 7:
 Fråga 8:
 Fråga 9:
