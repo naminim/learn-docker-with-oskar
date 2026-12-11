@@ -8,7 +8,7 @@ Fråga 3: 32
 Fråga 4: privat
 Fråga 5: publik
 Fråga 6: localhost
-Fråga 7:
+Fråga 7: 255.255.255.192
 Fråga 8:
 Fråga 9:
 Fråga 10:
