@@ -9,7 +9,7 @@ Fråga 4: privat
 Fråga 5: publik
 Fråga 6: localhost
 Fråga 7: 255.255.255.192
-Fråga 8: 01000000
+Fråga 8: 64 
 Fråga 9:
 Fråga 10:
 Fråga 11:
