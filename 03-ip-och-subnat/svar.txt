@@ -4,7 +4,7 @@ Skriv ditt svar efter kolonet, på samma rad. Skriv bara svaret, t.ex.   Fråga 
 
 Fråga 1: 11000000
 Fråga 2: 172
-Fråga 3: 256
+Fråga 3: 32
 Fråga 4: privat
 Fråga 5: publik
 Fråga 6: localhost
