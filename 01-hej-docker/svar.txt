@@ -3,8 +3,8 @@ Svar på frågorna i övning 01 (se README.md i den här mappen).
 Skriv ditt svar efter kolonet, på samma rad. Exempel:   Fråga 1: docker images
 Spara filen. Kursappen kontrollerar direkt, och autorättningen när du pushar.
 
-Fråga 1:
-Fråga 2:
+Fråga 1: Hello from Docker!
+Fråga 2: docker ps -a
 Fråga 3:
 Fråga 4:
 Fråga 5:
