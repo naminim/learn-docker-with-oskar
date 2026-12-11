@@ -91,32 +91,72 @@ if (-not (Test-Path $python)) {
     $zip = Join-Path $env:TEMP "python-$pyVersion-embed.zip"
     Write-Host "Hämtar Python $pyVersion (ungefär 10 MB, görs en gång) ..."
     try {
-        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $ProgressPreference = 'SilentlyContinue'
-        Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing -ErrorAction Stop
-        if (Test-Path $pyMapp) { Remove-Item $pyMapp -Recurse -Force }
-        New-Item -ItemType Directory -Force -Path $pyMapp | Out-Null
-        Expand-Archive $zip -DestinationPath $pyMapp -Force -ErrorAction Stop
-        Remove-Item $zip -Force
-    } catch {
-        Write-Host "Kunde inte hämta Python från python.org: $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host "Är datorn ansluten till internet? Stoppar skolans nät python.org, be läraren om hjälp."
+        $ut = & $kommando @argument -c $test 2>$null
+        $sokvag = ($ut | Select-Object -Last 1)
+        if ($LASTEXITCODE -eq 0 -and $sokvag -and (Test-Path $sokvag.Trim())) { return $sokvag.Trim() }
+    } catch { }
+    return $null
+}
+
+function Hitta-Python {
+    # Pythonstartaren "py" och python.exe i PATH (inte Microsoft Store-genvägen, som bara öppnar Store)
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        $p = Prova-Python 'py' @('-3')
+        if ($p) { return $p }
+    }
+    foreach ($kandidat in (Get-Command python.exe -All -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\WindowsApps\*' -and $_.Source -notlike "$pyMapp*" })) {
+        $p = Prova-Python $kandidat.Source @()
+        if ($p) { return $p }
+    }
+    # Vanliga installationsmappar, om PATH inte är uppdaterad än (t.ex. direkt efter winget)
+    $mappar = @("$env:LOCALAPPDATA\Programs\Python", "$env:ProgramFiles\Python*", "${env:ProgramFiles(x86)}\Python*")
+    foreach ($kandidat in (Get-ChildItem -Path $mappar -Filter python.exe -Recurse -Depth 2 -ErrorAction SilentlyContinue | Sort-Object FullName -Descending)) {
+        $p = Prova-Python $kandidat.FullName @()
+        if ($p) { return $p }
+    }
+    return $null
+}
+
+$python = Hitta-Python
+# Ingen Python: installera den med winget (för dig, utan administratörsrättigheter)
+if (-not $python -and (Get-Command winget -ErrorAction SilentlyContinue)) {
+    Write-Host "Installerar Python 3.13 åt dig med winget (tar någon minut, görs en gång) ..."
+    winget install -e --id Python.Python.3.13 --scope user --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+    $python = Hitta-Python
+}
+if ($python) {
+    Write-Host "Använder Python som redan finns: $python"
+} else {
+    # Kursens egen Python
+    $pyVersion = '3.13.1'
+    $egen = Join-Path $pyMapp 'python.exe'
+    if (-not (Test-Path $egen)) {
+        $arkitektur = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }
+        $url = "https://www.python.org/ftp/python/$pyVersion/python-$pyVersion-embed-$arkitektur.zip"
+        $zip = Join-Path $env:TEMP "python-$pyVersion-embed.zip"
+        Write-Host "Hämtar Python $pyVersion (ungefär 10 MB, görs en gång) ..."
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $ProgressPreference = 'SilentlyContinue'
+            Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing -ErrorAction Stop
+            if (Test-Path $pyMapp) { Remove-Item $pyMapp -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path $pyMapp | Out-Null
+            Expand-Archive $zip -DestinationPath $pyMapp -Force -ErrorAction Stop
+            Remove-Item $zip -Force
+        } catch {
+            Write-Host "Kunde inte hämta Python från python.org: $($_.Exception.Message)" -ForegroundColor Red
+        }
+    }
+    if (Test-Path $egen) { $python = Prova-Python $egen @() }
+    if (-not $python) {
+        Write-Host ""
+        Write-Host "Kunde inte sätta upp Python på den här datorn." -ForegroundColor Red
+        Write-Host "Räck upp handen och visa den här rutan."
         exit 1
     }
-}
-& $python -c "import http.server, json, socket, subprocess, webbrowser; print('Python fungerar')"
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "Python startade inte. Ta bort mappen $pyMapp och kör installera.cmd igen." -ForegroundColor Red
-    exit 1
-}
-$pythonw = Join-Path $pyMapp 'pythonw.exe'
-Write-Host "Python: $python"
+    Write-Host "Använder kursens egen Python: $python"
 
-# Så att du kan skriva "python" i nya PowerShell-fönster (övning 17-19), om ingen annan Python finns.
-# Läggs först i din egen PATH (inte datorns), före Microsoft Store-genvägen som bara öppnar Store.
-$annanPython = Get-Command python.exe -All -ErrorAction SilentlyContinue |
-    Where-Object { $_.Source -notlike '*\WindowsApps\*' -and $_.Source -ne $python }
-if (-not $annanPython) {
+    # Så att du kan skriva "python" i nya PowerShell-fönster (övning 17-19), eftersom ingen annan Python finns.
     $anvandarPath = [Environment]::GetEnvironmentVariable('Path', 'User')
     if (-not $anvandarPath) { $anvandarPath = '' }
     if (($anvandarPath -split ';') -notcontains $pyMapp) {
@@ -124,6 +164,10 @@ if (-not $annanPython) {
         Write-Host "Kommandot python finns nu i nya PowerShell-fönster."
     }
 }
+New-Item -ItemType Directory -Force -Path $dataMapp | Out-Null
+[IO.File]::WriteAllText($valFil, $python)
+$pythonw = Join-Path (Split-Path $python) 'pythonw.exe'
+if (-not (Test-Path $pythonw)) { $pythonw = $python }
 
 >>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 # 2. Är Docker igång?
