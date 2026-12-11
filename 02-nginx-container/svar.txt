@@ -6,5 +6,5 @@ Spara filen. Kursappen kontrollerar direkt, och autorättningen när du pushar.
 Fråga 1: c23d1ae2ded190abf29c937a6e7141925fc400093269960ae135e61cde87fea9
 Fråga 2: 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
 Fråga 3: docker logs webb
-Fråga 4:
-Fråga 5:
+Fråga 4: port is already allocated
+Fråga 5: docker rm -f webb1 webb2
