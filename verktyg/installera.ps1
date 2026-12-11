@@ -15,28 +15,31 @@
 #  %LOCALAPPDATA%\KursappenDocker\python första gången.
 >>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 # =========================================================================
-param([switch]$Avinstallera)
+param([switch]$Avinstallera, [switch]$BaraInstallera)
 
-# Continue: felen från docker och python kontrolleras med $LASTEXITCODE i stället
+# Continue: felen från docker kontrolleras med $LASTEXITCODE i stället
 $ErrorActionPreference = 'Continue'
 $repo = Split-Path $PSScriptRoot -Parent
-$app = Join-Path $repo 'verktyg\kursappen\app.py'
+$bakgrund = Join-Path $PSScriptRoot 'bakgrund.ps1'
 $namn = 'Kursappen Docker'
 $genvagar = @(
     (Join-Path ([Environment]::GetFolderPath('Programs')) "$namn.lnk"),
     (Join-Path ([Environment]::GetFolderPath('Desktop')) "$namn.lnk")
 )
-# Startar med Windows (utan att öppna webbläsaren), så att arbetet pushas av sig själv
 $autostart = Join-Path ([Environment]::GetFolderPath('Startup')) "$namn.lnk"
+$powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 
-function Stoppa-App {
-    try {
-        Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:5283/api/stang' -TimeoutSec 3 | Out-Null
-        Write-Host "Stänger $namn som är igång ..."
-        Start-Sleep -Seconds 1
-    } catch {
-        # inte igång
-    }
+function Stoppa-Allt {
+    # Äldre Kursapp (Python på datorn) som håller port 5283
+    try { Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:5283/api/stang' -TimeoutSec 3 | Out-Null; Start-Sleep -Seconds 1 } catch { }
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^pythonw?\.exe$|^py\.exe$' -and $_.CommandLine -like '*kursappen*app.py*' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    # Bakgrunden
+    Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -like '*bakgrund.ps1*-Loop*' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    docker rm -f kursappen-docker *> $null
 }
 
 Write-Host ""
@@ -98,23 +101,10 @@ if (-not (Test-Path $python)) {
     return $null
 }
 
-function Hitta-Python {
-    # Pythonstartaren "py" och python.exe i PATH (inte Microsoft Store-genvägen, som bara öppnar Store)
-    if (Get-Command py -ErrorAction SilentlyContinue) {
-        $p = Prova-Python 'py' @('-3')
-        if ($p) { return $p }
-    }
-    foreach ($kandidat in (Get-Command python.exe -All -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\WindowsApps\*' -and $_.Source -notlike "$pyMapp*" })) {
-        $p = Prova-Python $kandidat.Source @()
-        if ($p) { return $p }
-    }
-    # Vanliga installationsmappar, om PATH inte är uppdaterad än (t.ex. direkt efter winget)
-    $mappar = @("$env:LOCALAPPDATA\Programs\Python", "$env:ProgramFiles\Python*", "${env:ProgramFiles(x86)}\Python*")
-    foreach ($kandidat in (Get-ChildItem -Path $mappar -Filter python.exe -Recurse -Depth 2 -ErrorAction SilentlyContinue | Sort-Object FullName -Descending)) {
-        $p = Prova-Python $kandidat.FullName @()
-        if ($p) { return $p }
-    }
-    return $null
+# 1. Git och Docker
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    Write-Host "Git är inte installerat. Räck upp handen." -ForegroundColor Red
+    exit 1
 }
 
 $python = Hitta-Python
@@ -177,34 +167,36 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-# 3. Bygg miljön som kontrollerna körs i (görs en gång, tar en stund)
-Stoppa-App
-& $python $app --bygg
+# 2. Stäng det som är igång och starta Kursappen i en container
+Stoppa-Allt
+Write-Host "Startar Docker och bygger Kursappen (första gången tar det någon minut) ..."
+& $powershell -NoProfile -ExecutionPolicy Bypass -File $bakgrund -Starta
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Kunde inte bygga kontrollerna. Läs felet ovanför och fråga läraren." -ForegroundColor Red
+    Write-Host "Kursappen kunde inte starta. Räck upp handen och visa den här rutan." -ForegroundColor Red
     exit 1
 }
 
-# 4. Genvägar i Start-menyn och på skrivbordet (utan svart fönster)
+# 3. Genvägar: Start-menyn och skrivbordet öppnar Kursappen, och bakgrunden startar med Windows (utan fönster)
 $skal = New-Object -ComObject WScript.Shell
 foreach ($fil in $genvagar) {
     New-Item -ItemType Directory -Force -Path (Split-Path $fil) | Out-Null
     $genvag = $skal.CreateShortcut($fil)
-    $genvag.TargetPath = $pythonw
-    $genvag.Arguments = "`"$app`""
+    $genvag.TargetPath = $powershell
+    $genvag.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bakgrund`" -Oppna"
     $genvag.WorkingDirectory = $repo
+    $genvag.WindowStyle = 7
     $genvag.Description = 'Kursappen: din progression i Docker-kursen'
     $genvag.Save()
 }
 $genvag = $skal.CreateShortcut($autostart)
-$genvag.TargetPath = $pythonw
-$genvag.Arguments = "`"$app`" --inte-oppna"
+$genvag.TargetPath = $powershell
+$genvag.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bakgrund`" -Loop"
 $genvag.WorkingDirectory = $repo
-$genvag.Description = 'Kursappen startar med Windows och pushar ditt arbete av sig själv'
+$genvag.WindowStyle = 7
+$genvag.Description = 'Kursappen: pushar ditt arbete av sig själv och håller appen igång'
 $genvag.Save()
 
 Write-Host ""
 Write-Host "Klart! $namn finns nu i Start-menyn och på skrivbordet, och startar med Windows." -ForegroundColor Green
 Write-Host "Den sparar och pushar ditt arbete av sig själv, så att läraren ser din progression."
-Write-Host "Startar $namn ..."
-Start-Process -FilePath $pythonw -ArgumentList "`"$app`"" -WorkingDirectory $repo
+& $powershell -NoProfile -ExecutionPolicy Bypass -File $bakgrund -Oppna

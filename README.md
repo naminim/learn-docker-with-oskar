@@ -89,8 +89,8 @@ administratörsrättigheter) och förbereder kontrollerna. Då får du programme
 >>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 och den öppnas på **http://localhost:5283**.
 
-Kursappen kontrollerar dina övningar **varje gång du sparar**, hittar lärarpanelen i klassrummet av sig själv
-och tar emot lärarens exit tickets. Låt den vara igång under lektionen. Klicka på **⚙ Inställningar** och skriv ditt namn.
+Kursappen kontrollerar dina övningar **varje gång du sparar** och visar hur du ligger till. Där läser du också
+README, guiderna och övningarna, med en meny och sökning. Kursappen är din egen: den skickar inget till läraren.
 
 **Kursappen sparar och pushar åt dig.** När du har sparat och varit stilla en och en halv minut gör den en commit
 (`Autosparat av Kursappen …`) och pushar till din fork, högst var fjärde minut. Då rättas ditt arbete och läraren ser din
@@ -128,7 +128,6 @@ code .
 | Grönt i Kursappen men rött på GitHub | Har du sparat alla filer och gjort `git add .` innan commit? Kör `git status` |
 >>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 | Kursappen säger *Docker svarar inte* | Starta Docker Desktop. Kursappen fortsätter av sig själv |
-| Kursappen hittar inte lärarpanelen | Klicka på **⚙ Inställningar** och skriv in adressen som läraren visar |
 | `port is already allocated` | En annan container använder porten: `docker ps`, sedan `docker rm -f NAMN` |
 | Annat | [Felsökning](guider/felsokning.md), fråga en kompis, räck upp handen |
 
@@ -253,11 +252,14 @@ git log --oneline HEAD..upstream/main
 .\uppdatera.cmd
 ```
 
-**Saknar du `uppdatera.cmd`?** Då är ditt repo för gammalt. Öppna
-[uppdatera-forsta-gangen.cmd](https://github.com/OskarRayFrayssinet/learn-docker-with-oskar/blob/main/uppdatera-forsta-gangen.cmd)
-på GitHub, klicka på **Download raw file** (pilen nedåt) och dubbelklicka på filen. Säger Windows *Windows skyddade datorn*:
-klicka **Mer information** och **Kör ändå**. Filen hittar din repomapp, sparar ditt arbete, hämtar lärarens version och
-installerar Kursappen. Sedan räcker `uppdatera.cmd`.
+**Saknar du `uppdatera.cmd`?** Då är ditt repo från kursens början. Kör en gång i PowerShell, i repomappen:
+
+```powershell
+git add -A; git commit -qm "Mitt arbete"; git pull --no-rebase --no-edit -X ours https://github.com/OskarRayFrayssinet/learn-docker-with-oskar.git main; .\installera.cmd
+```
+
+Sedan räcker det att dubbelklicka på `uppdatera.cmd` eller `installera.cmd`. Båda sparar ditt arbete, hämtar lärarens
+senaste version och installerar Kursappen om det behövs.
 
 Skriptet sparar ditt arbete (commit), hämtar lärarens ändringar, slår ihop och pushar. Har både du och läraren ändrat
 samma rader, t.ex. i `svar.txt` eller `slutsatser.md`, **behålls dina rader**, så det blir aldrig `CONFLICT`.
