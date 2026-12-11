@@ -14,6 +14,10 @@ Bara Pythons standardbibliotek används.
 
 Val:  --inte-oppna   öppna inte webbläsaren
       --bygg         bygg bara kontroll-imagen (används av installera.cmd)
+<<<<<<< HEAD
+=======
+      --testa 05 06  kör kontrollerna en gång och skriv resultatet (används av testa.cmd)
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 """
 import hashlib
 import importlib
@@ -634,6 +638,22 @@ def redan_igang():
 
 def main():
     adress = f"http://localhost:{PORT}/"
+<<<<<<< HEAD
+=======
+    if "--testa" in sys.argv:
+        # Samma kontroller som Kursappen och autorättningen på GitHub, en gång, i terminalen
+        nummer = [a for a in sys.argv[sys.argv.index("--testa") + 1:] if not a.startswith("--")]
+        if docker("version", "--format", "{{.Server.Version}}", timeout=20)[0] != 0:
+            print("Docker svarar inte. Starta Docker Desktop och försök igen.")
+            sys.exit(1)
+        fel = bygg_kontrollimage(visa=True)
+        if fel:
+            print(fel)
+            sys.exit(1)
+        print("Kontrollerar " + (", ".join(f"övning {n}" for n in nummer) if nummer else "alla övningar") + " ...\n")
+        sys.exit(subprocess.call(["docker", "run", "--rm", "-v", f"{KURS}:/kurs", "-v", "/var/run/docker.sock:/var/run/docker.sock",
+                                  kontrollimage(), "python", "/kurs/verktyg/kontroll/kontroll.py", *nummer]))
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
     if "--bygg" in sys.argv:
         fel = bygg_kontrollimage(visa=True)
         if fel:

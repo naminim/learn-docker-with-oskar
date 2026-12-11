@@ -7,7 +7,13 @@
 #    avinstallera.cmd    tar bort Kursappen
 #
 #  Kursappen körs med Python direkt från repomappen, så när läraren
+<<<<<<< HEAD
 #  uppdaterar den (git pull) startar den om av sig själv.
+=======
+#  uppdaterar den (git pull) startar den om av sig själv. Python behöver
+#  inte vara installerat: kursens egen Python hämtas till
+#  %LOCALAPPDATA%\KursappenDocker\python första gången.
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 # =========================================================================
 param([switch]$Avinstallera)
 
@@ -35,10 +41,20 @@ Write-Host ""
 if ($Avinstallera) {
     Stoppa-App
     $genvagar | Where-Object { Test-Path $_ } | Remove-Item
+<<<<<<< HEAD
+=======
+    $pyMapp = Join-Path $env:LOCALAPPDATA 'KursappenDocker\python'
+    $anvandarPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if ($anvandarPath) {
+        [Environment]::SetEnvironmentVariable('Path', (($anvandarPath -split ';') | Where-Object { $_ -and $_ -ne $pyMapp }) -join ';', 'User')
+    }
+    if (Test-Path $pyMapp) { Remove-Item $pyMapp -Recurse -Force }
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
     Write-Host "$namn är avinstallerad. Dina filer och commits påverkas inte." -ForegroundColor Green
     exit 0
 }
 
+<<<<<<< HEAD
 # 1. Finns Python 3.10 eller senare?
 $python = $null
 foreach ($kandidat in @(@('py', '-3'), @('python'), @('python3'))) {
@@ -61,6 +77,53 @@ $pythonw = Join-Path (Split-Path $python) 'pythonw.exe'
 if (-not (Test-Path $pythonw)) { $pythonw = $python }
 Write-Host "Python: $python"
 
+=======
+# 1. Kursens egen Python. Hämtas en gång till din profil: ingen installation och inga administratörsrättigheter.
+#    Alla elever får samma version, oavsett vad som redan finns på datorn.
+$pyVersion = '3.13.1'
+$pyMapp = Join-Path $env:LOCALAPPDATA 'KursappenDocker\python'
+$python = Join-Path $pyMapp 'python.exe'
+if (-not (Test-Path $python)) {
+    $arkitektur = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }
+    $url = "https://www.python.org/ftp/python/$pyVersion/python-$pyVersion-embed-$arkitektur.zip"
+    $zip = Join-Path $env:TEMP "python-$pyVersion-embed.zip"
+    Write-Host "Hämtar Python $pyVersion (ungefär 10 MB, görs en gång) ..."
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $ProgressPreference = 'SilentlyContinue'
+        Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing -ErrorAction Stop
+        if (Test-Path $pyMapp) { Remove-Item $pyMapp -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path $pyMapp | Out-Null
+        Expand-Archive $zip -DestinationPath $pyMapp -Force -ErrorAction Stop
+        Remove-Item $zip -Force
+    } catch {
+        Write-Host "Kunde inte hämta Python från python.org: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "Är datorn ansluten till internet? Stoppar skolans nät python.org, be läraren om hjälp."
+        exit 1
+    }
+}
+& $python -c "import http.server, json, socket, subprocess, webbrowser; print('Python fungerar')"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Python startade inte. Ta bort mappen $pyMapp och kör installera.cmd igen." -ForegroundColor Red
+    exit 1
+}
+$pythonw = Join-Path $pyMapp 'pythonw.exe'
+Write-Host "Python: $python"
+
+# Så att du kan skriva "python" i nya PowerShell-fönster (övning 17-19), om ingen annan Python finns.
+# Läggs först i din egen PATH (inte datorns), före Microsoft Store-genvägen som bara öppnar Store.
+$annanPython = Get-Command python.exe -All -ErrorAction SilentlyContinue |
+    Where-Object { $_.Source -notlike '*\WindowsApps\*' -and $_.Source -ne $python }
+if (-not $annanPython) {
+    $anvandarPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if (-not $anvandarPath) { $anvandarPath = '' }
+    if (($anvandarPath -split ';') -notcontains $pyMapp) {
+        [Environment]::SetEnvironmentVariable('Path', ($pyMapp + ';' + $anvandarPath).TrimEnd(';'), 'User')
+        Write-Host "Kommandot python finns nu i nya PowerShell-fönster."
+    }
+}
+
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 # 2. Är Docker igång?
 docker version --format '{{.Server.Version}}' *> $null
 if ($LASTEXITCODE -ne 0) {

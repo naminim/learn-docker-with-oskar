@@ -39,6 +39,10 @@ Kontrollen startar en egen kopia av chatten (utan portar), så din egen chatt p�
 
 ---
 
+<<<<<<< HEAD
 ✅ **Klar när** Kursappen visar 13/13 för övning 11.
+=======
+✅ **Klar när** Kursappen visar 13/13 för övning 11. Testa själv innan du pushar: `.\testa.cmd 11`
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ➡️ Nästa: [Övning 12: Egna emojis i chatten](../12-egna-emojis/)

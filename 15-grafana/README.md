@@ -108,6 +108,10 @@ Välj typen *Time series*. Ladda om **http://localhost:8080** många gånger (el
 - Lägg till en **Stat**-panel med `up` och sätt färgen till röd när värdet är 0 (**Thresholds**).
 - Stoppa exportern (`docker compose stop exporter`). Vad visar panelerna? Starta den igen.
 
+<<<<<<< HEAD
 ✅ **Klar när** Kursappen visar 6/6 för övning 15.
+=======
+✅ **Klar när** Kursappen visar 6/6 för övning 15. Testa själv innan du pushar: `.\testa.cmd 15`
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ➡️ Nästa: [Övning 16: Övervaka chatten](../16-overvaka-chatten/)

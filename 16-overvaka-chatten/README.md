@@ -218,7 +218,11 @@ Autorättningen kontrollerar att alla frågor är besvarade och att varje svar h
 
 ---
 
+<<<<<<< HEAD
 ✅ **Klar när** Kursappen visar 10/10 för övning 16.
+=======
+✅ **Klar när** Kursappen visar 10/10 för övning 16. Testa själv innan du pushar: `.\testa.cmd 16`
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ### Bonus
 

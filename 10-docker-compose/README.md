@@ -89,6 +89,10 @@ docker compose restart web
 
 Ladda om **http://localhost:9000/api/** flera gånger och titta på raden `Hostname:`. nginx fördelar anropen mellan tre containrar.
 
+<<<<<<< HEAD
 ✅ **Klar när** Kursappen visar 5/5 för övning 10. Stäng ner: `docker compose down`
+=======
+✅ **Klar när** Kursappen visar 5/5 för övning 10. Testa själv innan du pushar: `.\testa.cmd 10` Stäng ner: `docker compose down`
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ➡️ Nästa: [Övning 11: Chatten](../11-chatten/)

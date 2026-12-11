@@ -45,7 +45,11 @@ Mer om varför: [Git och GitHub](git-och-github.md).
 - tar emot lärarens **exit tickets** (korta quiz)
 
 Installera den en gång med **`installera.cmd`** i repomappen. Sedan startar du **Kursappen Docker** från Start-menyn,
+<<<<<<< HEAD
 och den öppnas på **http://localhost:5283**. Den behöver Python och Docker Desktop.
+=======
+och den öppnas på **http://localhost:5283**. Den behöver Docker Desktop. Python hämtar `installera.cmd` åt dig.
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 När läraren uppdaterar Kursappen (och du har hämtat med `git pull`) startar den om av sig själv.
 
 > När Kursappen kontrollerar en övning startar den **egna, tillfälliga kopior** av dina containrar, utan portar och med andra namn.
@@ -62,7 +66,12 @@ Första gången en övning med en ny image kontrolleras tar det längre tid, eft
 3. Hämta nytt från läraren: `git pull --no-rebase --no-edit upstream main`
 4. Läs **guiden** som övningen hänvisar till, sedan övningens **README**.
 5. Gör uppgifterna. Spara. Titta i Kursappen.
+<<<<<<< HEAD
 6. Spara en version och skicka in:
+=======
+6. Testa själv: `.\testa.cmd 05` (byt 05 mot övningens nummer). Samma kontroller som autorättningen.
+7. Spara en version och skicka in:
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
    ```powershell
    git add .
    git commit -m "Gjort övning 05 uppgift 1-4"
@@ -84,6 +93,10 @@ Kommandon i `svar.txt` skrivs på **en** rad. Räknefrågor: skriv **bara** svar
 | Var | När | Visar |
 |---|---|---|
 | **Kursappen** | Varje gång du sparar | Alla uppgifter, med förklaring när något inte är rätt |
+<<<<<<< HEAD
+=======
+| **`.\testa.cmd 05`** | När du kör det | Samma sak i terminalen. Bra innan du pushar |
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 | **GitHub Actions** | Varje gång du pushar | Samma kontroller. Fliken **Actions** i din fork |
 | **Lärarpanelen** | När du pushar, och live i klassrummet | Hur långt du har kommit (aldrig dina filer) |
 

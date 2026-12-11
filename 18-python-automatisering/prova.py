@@ -2,6 +2,15 @@
 
 Starta gärna några tjänster först (t.ex. chatten), så att det finns något att kontrollera.
 """
+<<<<<<< HEAD
+=======
+import os
+import sys
+
+# Hitta filerna i den här mappen, även med kursens egen Python
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 import subprocess
 
 import automatisering as a

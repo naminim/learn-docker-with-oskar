@@ -58,7 +58,11 @@ docker run -d --name webb -p 8080:80 nginx:alpine
 
 Ladda om sidan.
 
+<<<<<<< HEAD
 **Svara i svar.txt, Fråga 4:** Vad hände med din ändring, och varför?
+=======
+**Svara i svar.txt, Fråga 3:** Vad hände med din ändring, och varför?
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ## Uppgift 5: Inspektera
 
@@ -78,10 +82,18 @@ docker cp webb:/etc/nginx/conf.d/default.conf .
 
 Nu ska filen `default.conf` ligga i mappen `07-inuti-containern`. Öppna den och läs.
 
+<<<<<<< HEAD
 **Svara i svar.txt, Fråga 3:** Kommandot du använde.
 
 ---
 
 ✅ **Klar när** Kursappen visar 5/5 för övning 07. Städa: `docker rm -f webb`
+=======
+**Svara i svar.txt, Fråga 4:** Kommandot du använde.
+
+---
+
+✅ **Klar när** Kursappen visar 5/5 för övning 07. Testa själv innan du pushar: `.\testa.cmd 07` Städa: `docker rm -f webb`
+>>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ➡️ Nästa: [Övning 08: nginx-konfiguration](../08-nginx-config/)

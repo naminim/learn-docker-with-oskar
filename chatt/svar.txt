@@ -1,7 +1,7 @@
 Övning 1: 
 - Varför har `chattserver` ingen portmappning i `docker compose ps`, medan klienterna har `8081->80`?
 
-	chattserver är bara nåd internt.
+	chattserver är bara nåd internt. Klienterna exponerar sig för att nås från datorn.
 
 Övning 2: 
 - Vilken fil i projektet skickar meddelandet från webbläsaren?
@@ -39,8 +39,18 @@
 Övning 7:
 - Varför går båda versionerna att köra samtidigt?
 
-	
+	Två Olika portar.
 
 - Vad händer om du hoppar över `--network chatt_default`? (Prova och läs `docker logs klient20`.)
+
+	De hamnar i olika privata Wi-Fi
+
+Övning 8:
+- Varför måste varje klient ha en egen port på din dator, men ändå alla lyssna på port 80 inne i containern?
+
+	Så att den vet vilken den pratar med.
+
+Övning 9:
+- Vad händer om du ändrar server.js men glömmer default.conf? Vilket felmeddelande ser du, och var?
 
 	
