@@ -53,4 +53,34 @@
 Övning 9:
 - Vad händer om du ändrar server.js men glömmer default.conf? Vilket felmeddelande ser du, och var?
 
-	
+	502 Bad Gateway
+
+Övning 10:
+- Vad är skillnaden mellan att kopiera in en fil i imagen (COPY) och att montera den (volumes)?
+
+	En live sync (volumes) istället för statisk men fristående kopia (COPY)
+
+- När passar vilket? (Tips: utveckling kontra leverans.)
+
+	Volumes för utveckling, och COPY för leverans.
+
+Övning 11:
+- Varför är det praktiskt att nätverket har ett fast namn?
+
+	Så att program kan hitta till nätverket, även om filerna flyttas.
+
+Övning 12:
+- Varför kan den ena containern slå upp namnet klient1 men inte den andra?
+
+	"chatt-nat" har inbyggd DNS för containernamn, standardnätverket (bridge) saknar.
+
+Övning 13:
+- Varför är det bra att servern inte är publicerad som standard?
+
+	Så att ingen obehörig kan ha åtkomst.
+
+Övning 14:
+- Kom den andra enheten någonsin in i Docker-nätverket? Vilken väg tog trafiken?
+
+	Nej, all trafik gick igenom datorn.
+
