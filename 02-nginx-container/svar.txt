@@ -3,7 +3,7 @@ Svar på frågorna i övning 02 (se README.md i den här mappen).
 Skriv ditt svar efter kolonet, på samma rad. Kommandon skrivs på EN rad.
 Spara filen. Kursappen kontrollerar direkt, och autorättningen när du pushar.
 
-Fråga 1: c23d1ae2ded190abf29c937a6e7141925fc400093269960ae135e61cde87fea9
+Fråga 1: docker run -d --name webb -p 8080:80 nginx:alpine
 Fråga 2: 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
 Fråga 3: docker logs webb
 Fråga 4: port is already allocated
