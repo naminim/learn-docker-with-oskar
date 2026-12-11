@@ -100,6 +100,12 @@ rate(nginx_http_requests_total[1m])
 Välj typen *Time series*. Ladda om **http://localhost:8080** många gånger (eller kör
 `for ($i = 0; $i -lt 200; $i++) { curl.exe -s -o NUL http://localhost:8080 }` i PowerShell) och se kurvan gå upp.
 
+## Uppgift 7: Spara en bild av dashboarden
+
+Ladda om **http://localhost:8080** många gånger så att kurvan syns, och ta ett skärmklipp av hela dashboarden.
+Spara det som **`15-grafana/bilder/dashboard-nginx.png`**. Se [bilder/README.md](bilder/README.md) och
+[Bilder och skärmklipp](../guider/sa-jobbar-du.md#bilder-och-skärmklipp).
+
 ---
 
 ### Bonus

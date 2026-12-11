@@ -31,7 +31,7 @@ docker compose up -d --build
 | A | Chattservern visar egna mätvärden på `/metrics` | 1–4 |
 | B | Prometheus hämtar från servern och nginx, och larmar | 5–7 |
 | C | En dashboard i Grafana | 8 |
-| D | Belastningstester och slutsatser i [`slutsatser.md`](slutsatser.md) | 9–10 |
+| D | Belastningstester, bilder och slutsatser i [`slutsatser.md`](slutsatser.md) | 9–11 |
 
 ---
 
@@ -200,6 +200,19 @@ docker stats --no-stream
 ```
 
 *(Heter containern något annat? Se `docker compose ps -a`.)*
+
+### Uppgift 11: Bilder från Grafana
+
+Ta ett skärmklipp av dashboarden **Chatten** under varje scenario och spara dem i mappen [`bilder`](bilder/README.md):
+
+| Filnamn | När |
+|---|---|
+| `bilder/scenario-a.png` | Medan scenario A kör |
+| `bilder/scenario-b.png` | Medan scenario B kör |
+| `bilder/scenario-c.png` | När chatten gick sönder i scenario C |
+
+Bilderna visas i `slutsatser.md` med raderna `![Scenario A](bilder/scenario-a.png)` osv., som redan finns i mallen.
+Kontrollen ser att alla tre bilderna finns. Hur du tar skärmklipp: [Bilder och skärmklipp](../guider/sa-jobbar-du.md#bilder-och-skärmklipp).
 
 ### Uppgift 9 och 10: Slutsatser
 

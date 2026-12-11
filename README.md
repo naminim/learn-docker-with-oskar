@@ -92,6 +92,12 @@ och den öppnas på **http://localhost:5283**.
 Kursappen kontrollerar dina övningar **varje gång du sparar**, hittar lärarpanelen i klassrummet av sig själv
 och tar emot lärarens exit tickets. Låt den vara igång under lektionen. Klicka på **⚙ Inställningar** och skriv ditt namn.
 
+**Kursappen sparar och pushar åt dig.** När du har sparat och varit stilla en och en halv minut gör den en commit
+(`Autosparat av Kursappen …`) och pushar till din fork, högst var fjärde minut. Då rättas ditt arbete och läraren ser din
+progression, även om du glömmer att pusha. Den hämtar också lärarens nya övningar av sig själv (dina svar vinner vid krock).
+Kursappen startar med Windows. Du kan fortfarande committa och pusha själv, med egna meddelanden.
+Står det en röd ruta om push: kör `git push` en gång i terminalen och logga in på GitHub.
+
 ### Steg 7: Sätt igång
 
 ```powershell
@@ -137,7 +143,7 @@ code .
 
 ```powershell
 cd C:\github-repos\learn-docker-with-oskar
-git pull --no-rebase --no-edit upstream main    # 1. hämta nytt från läraren
+.\uppdatera.cmd                                 # 1. hämta nytt från läraren
 code .                                          # 2. öppna i VS Code
 # ... jobba, Kursappen (http://localhost:5283) visar dina resultat när du sparar ...
 <<<<<<< HEAD
@@ -241,13 +247,27 @@ git fetch upstream
 git log --oneline HEAD..upstream/main
 ```
 
-**Hämta:** committa ditt eget arbete först.
+**Hämta:** kör i repomappen
 
 ```powershell
-git add .
-git commit -m "Mitt arbete"
-git pull --no-rebase --no-edit upstream main
-git push
+.\uppdatera.cmd
 ```
 
-Kursappen startar om av sig själv om läraren har uppdaterat den. Står det `CONFLICT`: räck upp handen.
+Skriptet sparar ditt arbete (commit), hämtar lärarens ändringar, slår ihop och pushar. Har både du och läraren ändrat
+samma rader, t.ex. i `svar.txt` eller `slutsatser.md`, **behålls dina rader**, så det blir aldrig `CONFLICT`.
+Har du fastnat i en gammal konflikt avbryter skriptet den först. Kursappen startar om av sig själv om läraren har uppdaterat den.
+
+> ⚠️ **Använd inte knappen Sync fork på GitHub.** Har både du och läraren ändrat samma fil erbjuder den
+> *Discard commits* (raderar ditt arbete) eller *Open pull request* (skickar dina svar till läraren). Tryck på ingen av dem.
+> Kör `.\uppdatera.cmd` i stället.
+
+<details><summary>Samma sak för hand</summary>
+
+```powershell
+git merge --abort                                         # bara om du har fastnat i en konflikt
+git add .
+git commit -m "Mitt arbete"
+git pull --no-rebase --no-edit -X ours upstream main      # -X ours: dina rader vinner vid krock
+git push
+```
+</details>
