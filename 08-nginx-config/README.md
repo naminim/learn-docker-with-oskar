@@ -106,10 +106,6 @@ docker exec webbconf nginx -t
 docker exec webbconf nginx -s reload
 ```
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 6/6 för övning 08. Städa: `docker rm -f webbconf`
-=======
 ✅ **Klar när** Kursappen visar 6/6 för övning 08. Testa själv innan du pushar: `.\testa.cmd 08` Städa: `docker rm -f webbconf`
->>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ➡️ Nästa: [Övning 09: Docker-nätverk](../09-docker-natverk/)

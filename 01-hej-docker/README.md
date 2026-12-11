@@ -5,16 +5,16 @@
 Du kör dina första containrar och lär dig skillnaden mellan en **image** och en **container**.
 Svaren skriver du i [`svar.txt`](svar.txt).
 
-| Uppgift | Vad du gör                        | Rättas                 |
-| ------- | --------------------------------- | ---------------------- |
-| 1–5     | Kör kommandon och svara på frågor | Automatiskt (svar.txt) |
+| Uppgift | Vad du gör | Rättas |
+|---|---|---|
+| 1–5 | Kör kommandon och svara på frågor | Automatiskt (svar.txt) |
 
 ---
 
 ## Teori: image och container
 
 - En **image** är en färdig mall: operativsystemsfiler, program och inställningar. Den ändras inte.
-- En **container** är en _körande instans_ av en image. Du kan starta många containrar från samma image.
+- En **container** är en *körande instans* av en image. Du kan starta många containrar från samma image.
 
 > Liknelse: imagen är ett **recept**, containern är **kakan** du bakade från receptet.
 
@@ -49,10 +49,9 @@ Varför syns `hello-world` bara i den ena listan?
 
 Containern körde sitt program (skrev ut text) och avslutades direkt. En container lever bara så länge
 dess huvudprocess kör. `docker ps` visar bara containrar som kör.
-
 </details>
 
-**Svara i svar.txt, Fråga 2:** Vilket kommando listar _alla_ containrar, även stoppade?
+**Svara i svar.txt, Fråga 2:** Vilket kommando listar *alla* containrar, även stoppade?
 
 ## Uppgift 3: Lista images
 
@@ -70,7 +69,7 @@ Imagen `hello-world` laddades ner första gången och finns nu på din dator.
 docker run -it --rm alpine sh
 ```
 
-Nu är du _inne i_ en liten Linux-container. Prova:
+Nu är du *inne i* en liten Linux-container. Prova:
 
 ```sh
 cat /etc/os-release
@@ -79,14 +78,13 @@ whoami
 exit
 ```
 
-| Flagga | Betydelse                           |
-| ------ | ----------------------------------- |
-| `-i`   | interaktiv (håll inmatningen öppen) |
-| `-t`   | ge en terminal                      |
+| Flagga | Betydelse |
+|---|---|
+| `-i` | interaktiv (håll inmatningen öppen) |
+| `-t` | ge en terminal |
 | `--rm` | ta bort containern när den avslutas |
 
 **Svara i svar.txt:**
-
 - **Fråga 4:** Vilken flagga gör att containern tas bort när den avslutas?
 - **Fråga 5:** Vad står efter `ID=` i `/etc/os-release`?
 

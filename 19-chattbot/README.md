@@ -108,11 +108,7 @@ och väntar på en hälsning.
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 10/10 för övning 19.
-=======
 ✅ **Klar när** Kursappen visar 10/10 för övning 19. Testa själv innan du pushar: `.\testa.cmd 19`
->>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ### Bonus
 

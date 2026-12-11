@@ -114,10 +114,6 @@ Spara det som **`15-grafana/bilder/dashboard-nginx.png`**. Se [bilder/README.md]
 - Lägg till en **Stat**-panel med `up` och sätt färgen till röd när värdet är 0 (**Thresholds**).
 - Stoppa exportern (`docker compose stop exporter`). Vad visar panelerna? Starta den igen.
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 6/6 för övning 15.
-=======
-✅ **Klar när** Kursappen visar 6/6 för övning 15. Testa själv innan du pushar: `.\testa.cmd 15`
->>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
+✅ **Klar när** Kursappen visar 7/7 för övning 15. Testa själv innan du pushar: `.\testa.cmd 15`
 
 ➡️ Nästa: [Övning 16: Övervaka chatten](../16-overvaka-chatten/)

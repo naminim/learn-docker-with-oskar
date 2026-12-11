@@ -90,10 +90,6 @@ Skolan har fått nätet **`10.20.0.0/24`** och vill dela det i **fyra lika stora
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 17/17 för övning 03.
-=======
 ✅ **Klar när** Kursappen visar 17/17 för övning 03. Testa själv innan du pushar: `.\testa.cmd 03`
->>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 
 ➡️ Nästa: [Övning 04: Portar och protokoll](../04-portar-och-protokoll/)

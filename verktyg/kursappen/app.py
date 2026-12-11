@@ -21,10 +21,7 @@ Bara Pythons standardbibliotek används.
 
 Val:  --inte-oppna   öppna inte webbläsaren (används när appen startar med Windows)
       --bygg         bygg bara kontroll-imagen (används av installera.cmd)
-<<<<<<< HEAD
-=======
       --testa 05 06  kör kontrollerna en gång och skriv resultatet (används av testa.cmd)
->>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
 """
 import hashlib
 import importlib
@@ -930,8 +927,8 @@ def lamna_over_till_docker():
 
 def main():
     adress = f"http://localhost:{PORT}/"
-<<<<<<< HEAD
-=======
+    if os.name == "nt" and not I_DOCKER and "--testa" not in sys.argv and lamna_over_till_docker():
+        return
     if "--testa" in sys.argv:
         # Samma kontroller som Kursappen och autorättningen på GitHub, en gång, i terminalen
         nummer = [a for a in sys.argv[sys.argv.index("--testa") + 1:] if not a.startswith("--")]
@@ -945,7 +942,6 @@ def main():
         print("Kontrollerar " + (", ".join(f"övning {n}" for n in nummer) if nummer else "alla övningar") + " ...\n")
         sys.exit(subprocess.call(["docker", "run", "--rm", "-v", f"{KURS}:/kurs", "-v", "/var/run/docker.sock:/var/run/docker.sock",
                                   kontrollimage(), "python", "/kurs/verktyg/kontroll/kontroll.py", *nummer]))
->>>>>>> a7fd8ea252f7a82a8d3eba082f9919df8800ea0f
     if "--bygg" in sys.argv:
         fel = bygg_kontrollimage(visa=True)
         if fel:
